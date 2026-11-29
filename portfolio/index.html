@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b10" />
+    <title>fraeer995-ux · Цифровые продукты, боты и веб-сервисы</title>
+    <meta
+      name="description"
+      content="Telegram-боты и мини-аппы, сайты, CRM-системы и парсеры маркетплейсов. Живые интерактивные демо и разработка под ключ."
+    />
+    <meta property="og:title" content="fraeer995-ux · Цифровые продукты, боты и веб-сервисы" />
+    <meta
+      property="og:description"
+      content="Telegram-боты и мини-аппы, сайты, CRM-системы и парсеры маркетплейсов."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fraeer995-ux.github.io/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/assets/fonts/unbounded-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/golos-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('portfolio.v2.theme');
+          var lang = localStorage.getItem('portfolio.v2.language');
+          if (theme === 'light' || theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', theme);
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', theme === 'light' ? '#f3f1ec' : '#090b10');
+          }
+          if (lang === 'en' || lang === 'ru') {
+            document.documentElement.lang = lang;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

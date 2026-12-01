@@ -71,7 +71,7 @@ const PROJECT_META: Record<string, ProjectMeta> = {
       ru: 'Калькулятор сметы и приём заявок',
       en: 'Interactive estimator & lead capture',
     },
-    accent: '#84A98C',
+    accent: '#C85A3F',
     supportsPhoneFrame: true,
   },
   'potok-crm': {

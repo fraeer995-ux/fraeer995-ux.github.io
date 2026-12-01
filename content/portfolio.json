@@ -158,7 +158,7 @@
         "PostgreSQL",
         "Telegram Mini Apps"
       ],
-      "image": "assets/images/zapis.webp",
+      "image": "assets/images/zapis-v2.webp",
       "tryIt": {
         "ru": "Попробуйте: пройдите запись от выбора услуги до подтверждения, перенесите или отмените визит и откройте админку без пароля.",
         "en": "Try it: complete a booking, reschedule or cancel it, then open the administrator panel without a password."

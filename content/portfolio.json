@@ -147,6 +147,7 @@
       "technologies": [
         "React 19",
         "TypeScript",
+        "Motion",
         "Tailwind CSS 4",
         "TanStack Query",
         "Python",

@@ -98,7 +98,7 @@ const PROJECT_META: Record<string, ProjectMeta> = {
       ru: 'Бот + Mini App записи и админка',
       en: 'Telegram booking Mini App & admin',
     },
-    accent: '#E2B778',
+    accent: '#DFA968',
     supportsPhoneFrame: true,
   },
   'flower-shop': {

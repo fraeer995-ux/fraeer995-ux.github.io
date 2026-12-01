@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Link,
   NavLink,
@@ -8,6 +8,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { MotionConfig } from "motion/react";
 import {
   CalendarDays,
   Home as HomeIcon,
@@ -18,6 +19,7 @@ import { api, post, setCsrf } from "./api";
 import type { Config, User } from "./types";
 import { ErrorBox, Loading } from "./components";
 import { AppContext } from "./context";
+import { IntroDoors } from "./motion";
 import { Gate } from "./client/Gate";
 import { Home } from "./client/Home";
 import { Book } from "./client/Book";
@@ -82,9 +84,9 @@ export function App() {
     if (!tgReady || !tg?.initData) return;
     tg.ready();
     tg.expand();
-    tg.setHeaderColor("#17191B");
-    tg.setBackgroundColor("#17191B");
-    if (tg.isVersionAtLeast("7.10")) tg.setBottomBarColor?.("#17191B");
+    tg.setHeaderColor("#13110F");
+    tg.setBackgroundColor("#13110F");
+    if (tg.isVersionAtLeast("7.10")) tg.setBottomBarColor?.("#13110F");
     const update = () => {
       document.documentElement.style.setProperty(
         "--tg-safe-top",
@@ -120,127 +122,152 @@ export function App() {
     } else tg.BackButton.hide();
     return () => tg.BackButton.offClick(back);
   }, [location.pathname, navigate, tgReady]);
+  const startedAtHome = useRef(location.pathname === "/");
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
   if (location.pathname.startsWith("/admin"))
-    return <Admin timezone={config.data?.timezone || "Europe/Moscow"} />;
+    return (
+      <MotionConfig reducedMotion="user">
+        <Admin timezone={config.data?.timezone || "Europe/Moscow"} />
+      </MotionConfig>
+    );
   return (
-    <AppContext.Provider
-      value={{
-        config: config.data || {
-          demo_mode: false,
-          portfolio_mode: false,
-          portfolio_booking_limit: 3,
-          bot_url: null,
-          timezone: "Europe/Moscow",
-          change_cutoff_hours: 2,
-        },
-        user: user.data,
-      }}
-    >
-      <div className="client-shell">
-        <a className="skip-link" href="#content">
-          К содержимому
-        </a>
-        <header className="site-header">
-          <Link className="brand" to="/">
-            <Scissors size={25} />
-            <span>
-              Запись<span className="brand-caption">барбершоп</span>
-            </span>
-          </Link>
-          <nav className="desktop-nav">
-            <NavLink to="/" end>
-              Главная
-            </NavLink>
-            <NavLink to="/appointments">Мои записи</NavLink>
-          </nav>
-          <span className="demo-label">
-            <span />
-            Демо-проект
-          </span>
-        </header>
-        <main id="content">
-          {config.error && (
-            <ErrorBox error={config.error} retry={() => config.refetch()} />
-          )}{" "}
-          {!!tgError && <ErrorBox error={tgError} retry={telegramAuth} />}{" "}
-          {tgLoading ? (
-            <Loading />
-          ) : (
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/demo" element={<DemoInfo />} />
-              <Route
-                path="/book"
-                element={
-                  <Gate>
-                    <Book />
-                  </Gate>
-                }
-              />
-              <Route
-                path="/appointments"
-                element={
-                  <Gate>
-                    <MyAppointments />
-                  </Gate>
-                }
-              />
-              <Route
-                path="/appointments/:id"
-                element={
-                  <Gate>
-                    <AppointmentPage />
-                  </Gate>
-                }
-              />
-              <Route
-                path="/success/:id"
-                element={
-                  <Gate>
-                    <AppointmentPage success />
-                  </Gate>
-                }
-              />
-              <Route
-                path="*"
-                element={
-                  <div className="empty">
-                    <h1>Страница не найдена</h1>
-                    <Link className="primary" to="/">
-                      На главную
-                    </Link>
-                  </div>
-                }
-              />
-            </Routes>
-          )}
-        </main>
-        <footer className="site-footer">
-          <span>Вымышленный барбершоп. Создано для портфолио.</span>
-          <Link to="/demo">Как попробовать демо</Link>
-          <Link to="/admin">
-            <ShieldCheck size={15} /> Администратору
-          </Link>
-        </footer>
-        <nav className="mobile-nav" aria-label="Основная навигация">
-          <NavLink to="/" end>
-            <HomeIcon size={21} />
-            Главная
-          </NavLink>
-          <NavLink to="/book">
-            <Scissors size={21} />
-            Записаться
-          </NavLink>
-          <NavLink to="/appointments">
-            <CalendarDays size={21} />
-            Мои записи
-          </NavLink>
-        </nav>
-      </div>
-    </AppContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <AppContext.Provider
+        value={{
+          config: config.data || {
+            demo_mode: false,
+            portfolio_mode: false,
+            portfolio_booking_limit: 3,
+            bot_url: null,
+            timezone: "Europe/Moscow",
+            change_cutoff_hours: 2,
+          },
+          user: user.data,
+        }}
+      >
+        <div className="espresso-stage">
+          <IntroDoors skip={!startedAtHome.current} />
+          <div className="espresso-ambient" aria-hidden="true">
+            <span className="ambient-glow ambient-glow-1" />
+            <span className="ambient-glow ambient-glow-2" />
+          </div>
+          <div className="client-shell">
+            <a className="skip-link" href="#content">
+              К содержимому
+            </a>
+            <div className="site-header-wrap">
+              <header className="site-header">
+                <Link className="brand" to="/">
+                  <span className="brand-dot" aria-hidden="true" />
+                  <span>
+                    Запись<span className="brand-caption">барбершоп</span>
+                  </span>
+                </Link>
+                <nav className="desktop-nav" aria-label="Навигация">
+                  <NavLink to="/" end>
+                    Главная
+                  </NavLink>
+                  <NavLink to="/book">Записаться</NavLink>
+                  <NavLink to="/appointments">Мои записи</NavLink>
+                  <NavLink to="/admin">Админ</NavLink>
+                </nav>
+                <div className="header-actions">
+                  <span className="demo-label">
+                    <span />
+                    Mini App · Демо
+                  </span>
+                  <Link className="nav-cta-pill" to="/book">
+                    Записаться
+                  </Link>
+                </div>
+              </header>
+            </div>
+            <main id="content">
+              {config.error && (
+                <ErrorBox error={config.error} retry={() => config.refetch()} />
+              )}
+              {!!tgError && <ErrorBox error={tgError} retry={telegramAuth} />}
+              {tgLoading ? (
+                <Loading />
+              ) : (
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/demo" element={<DemoInfo />} />
+                  <Route
+                    path="/book"
+                    element={
+                      <Gate>
+                        <Book />
+                      </Gate>
+                    }
+                  />
+                  <Route
+                    path="/appointments"
+                    element={
+                      <Gate>
+                        <MyAppointments />
+                      </Gate>
+                    }
+                  />
+                  <Route
+                    path="/appointments/:id"
+                    element={
+                      <Gate>
+                        <AppointmentPage />
+                      </Gate>
+                    }
+                  />
+                  <Route
+                    path="/success/:id"
+                    element={
+                      <Gate>
+                        <AppointmentPage success />
+                      </Gate>
+                    }
+                  />
+                  <Route
+                    path="*"
+                    element={
+                      <div className="empty">
+                        <h1>Страница не найдена</h1>
+                        <Link className="primary" to="/">
+                          На главную
+                        </Link>
+                      </div>
+                    }
+                  />
+                </Routes>
+              )}
+            </main>
+            <footer className="site-footer">
+              <span>Вымышленный барбершоп · Создано для портфолио</span>
+              <div className="footer-links">
+                <Link to="/demo">Как попробовать демо</Link>
+                <Link to="/admin">
+                  <ShieldCheck size={15} /> Администратору
+                </Link>
+              </div>
+            </footer>
+            <nav className="mobile-nav" aria-label="Основная навигация">
+              <NavLink to="/" end>
+                <HomeIcon size={20} />
+                Главная
+              </NavLink>
+              <NavLink to="/book">
+                <Scissors size={20} />
+                Записаться
+              </NavLink>
+              <NavLink to="/appointments">
+                <CalendarDays size={20} />
+                Мои записи
+              </NavLink>
+            </nav>
+          </div>
+        </div>
+      </AppContext.Provider>
+    </MotionConfig>
   );
 }
 

@@ -111,8 +111,6 @@ export function ContactFooter({
             <span className="font-display shrink-0 whitespace-nowrap font-medium text-[var(--text)]">
               {displayName}
             </span>
-            <span className="hidden sm:inline">·</span>
-            <span>{dict.footerNote}</span>
           </div>
 
           <button

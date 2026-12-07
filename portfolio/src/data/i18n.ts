@@ -62,7 +62,6 @@ export interface CopyDict {
   contactCopy: string;
   contactCopied: string;
   contactGithub: string;
-  footerNote: string;
   backTop: string;
   themeLight: string;
   themeDark: string;
@@ -158,7 +157,6 @@ export const copy: Record<Language, CopyDict> = {
     contactCopy: 'Скопировать @it_industry0',
     contactCopied: 'Скопировано: @it_industry0',
     contactGithub: 'Профиль GitHub',
-    footerNote: 'Собрано с живой физикой интерфейса, WebGL-шейдером и поддержкой RU / EN.',
     backTop: 'Наверх',
     themeLight: 'Включить светлую тему',
     themeDark: 'Включить тёмную тему',
@@ -252,7 +250,6 @@ export const copy: Record<Language, CopyDict> = {
     contactCopy: 'Copy @it_industry0',
     contactCopied: 'Copied: @it_industry0',
     contactGithub: 'GitHub Profile',
-    footerNote: 'Crafted with tactile motion physics, WebGL atmosphere and full RU / EN support.',
     backTop: 'Back to top',
     themeLight: 'Switch to light theme',
     themeDark: 'Switch to dark theme',
